@@ -1,0 +1,1779 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kheda Zuzieva — Brow Artist</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   ПАЛИТРА ИЗ PINTEREST
+========================= */
+
+:root {
+    --pink-dust:   #D9ADAD;
+    --pink-soft:   #FCDFDF;
+    --pink-bright: #E88B8B;
+    --gray-card:   #838383;
+    
+    --text-dark:   #2B2326;
+    --text-muted:  #6E6367;
+    
+    --white:       #FFFFFF;
+    --line:        rgba(131, 131, 131, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #E8DDDD;
+    color: var(--text-dark);
+    font-family: "Manrope", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.page {
+    width: min(100%, 620px);
+    margin: auto;
+    background: var(--pink-soft);
+    box-shadow: 0 0 50px rgba(43, 35, 38, 0.15);
+}
+
+section {
+    position: relative;
+}
+
+/* =========================
+   ДЕКОРАТИВНЫЕ ЗВЕЗДОЧКИ ПО ВСЕМУ САЙТУ
+========================= */
+.site-star {
+    position: absolute;
+    color: var(--pink-bright);
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 5;
+    text-shadow: 0 0 6px var(--pink-bright);
+    animation: starGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+    0% { transform: scale(0.85) rotate(0deg); opacity: 0.6; }
+    100% { transform: scale(1.15) rotate(15deg); opacity: 1; }
+}
+
+
+/* =========================
+   НЕЖНЫЙ УЗОР НА ФОНЕ ВЕРХНЕЙ ЧАСТИ (HERO, PORTFOLIO)
+========================= */
+.top-pattern-bg {
+    position: relative;
+    background-color: var(--pink-soft);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(217, 173, 173, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(232, 139, 139, 0.2) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 2px, transparent 2px, transparent 12px);
+    overflow: hidden;
+}
+
+.top-pattern-bg::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    border: 2px dashed rgba(217, 173, 173, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    padding: 60px 20px 0;
+}
+
+.top-line {
+    height: 2px;
+    background: var(--pink-dust);
+    margin-bottom: 16px;
+}
+
+.hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-name-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+.hero-name {
+    font-size: clamp(43px, 11vw, 67px);
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+}
+
+.hero-surname {
+    position: absolute;
+    right: 0px;
+    bottom: -38px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(38px, 8.5vw, 52px);
+    font-weight: 700;
+    color: #b87b7b;
+    text-transform: none;
+    letter-spacing: 0;
+    transform: rotate(-3deg);
+    pointer-events: none;
+}
+
+.hero-city {
+    font-size: 13px;
+}
+
+.hero-profession {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.hero-main-photo {
+    height: 410px;
+    overflow: hidden;
+    margin-left: 22%;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(131, 131, 131, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-main-photo img {
+    height: 100%;
+}
+
+.small-photos {
+    display: flex;
+    gap: 8px;
+    width: 48%;
+    margin-top: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.small-photos img {
+    height: 120px;
+    border-radius: 14px;
+}
+
+.intro {
+    padding: 48px 25px 35px;
+}
+
+.intro-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-dark);
+}
+
+.intro-script {
+    font-family: "Caveat", cursive;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-top: 30px;
+    color: var(--pink-dust);
+}
+
+
+/* =========================
+   КНОПКИ
+========================= */
+
+.pink-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    width: 100%;
+    background: var(--pink-dust);
+    color: var(--white);
+    border: none;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217, 173, 173, 0.4);
+    transition: .3s ease;
+}
+
+.pink-button:hover {
+    background: #c79696;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(217, 173, 173, 0.6);
+}
+
+
+/* =========================
+   ФОТО РАБОТ
+========================= */
+
+.works {
+    padding: 55px 20px 65px;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.works-title {
+    font-size: 39px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.script {
+    font-family: "Caveat", cursive;
+    font-weight: 600;
+}
+
+.works-title .script {
+    font-size: 45px;
+    color: var(--pink-dust);
+}
+
+.circle-gallery {
+    position: relative;
+    height: 560px;
+    margin-top: 20px;
+}
+
+.circle {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid rgba(232, 139, 139, 0.85);
+    box-shadow: 0 8px 22px rgba(217, 173, 173, 0.5),
+                0 0 20px rgba(252, 223, 223, 0.95);
+    transition: transform .4s ease, box-shadow .4s ease;
+    cursor: pointer;
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.circle:hover {
+    transform: scale(1.08) rotate(3deg) !important;
+    z-index: 10;
+    box-shadow: 0 18px 38px rgba(217, 173, 173, 0.7),
+                0 0 28px rgba(232, 139, 139, 0.8);
+}
+
+.circle:nth-child(1) { width: 280px; height: 280px; top: 10px; left: -10px; z-index: 3; }
+.circle:nth-child(2) { width: 170px; height: 170px; top: 40px; right: 5px; z-index: 2; }
+.circle:nth-child(3) { width: 120px; height: 120px; bottom: 60px; left: 20px; z-index: 1; }
+.circle:nth-child(4) { width: 195px; height: 195px; bottom: 15px; right: 15px; z-index: 2; }
+
+@keyframes floatingExtra {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes floatingAltExtra {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(15px) rotate(-3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.floating { animation: floatingExtra 4.5s ease-in-out infinite; }
+.floating-alt { animation: floatingAltExtra 5.1s ease-in-out infinite; }
+
+
+/* =========================
+   ПРАЙС И УСЛУГИ
+========================= */
+
+.price {
+    padding: 65px 20px;
+    background: var(--white);
+    border-radius: 30px;
+    margin: 0 10px;
+}
+
+.price-heading {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.price-heading-main {
+    font-size: 49px;
+    line-height: .9;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    color: var(--pink-dust);
+}
+
+.price-heading-script {
+    font-family: "Caveat", cursive;
+    font-size: 46px;
+    font-weight: 600;
+    margin-left: 90px;
+    margin-top: -5px;
+    color: var(--gray-card);
+}
+
+.service {
+    display: grid;
+    grid-template-columns: 50px 1fr auto;
+    padding: 22px 10px;
+    border-top: 1px solid var(--line);
+    border-radius: 12px;
+    transition: .3s ease;
+}
+
+.service.has-gallery {
+    cursor: pointer;
+}
+
+.service:last-of-type {
+    border-bottom: 1px solid var(--line);
+}
+
+.service.has-gallery:hover {
+    background: var(--pink-soft);
+    padding-left: 15px;
+}
+
+.service-number {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.service-name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-dark);
+}
+
+.service-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pink-dust);
+}
+
+.service-hint {
+    grid-column: 2 / 4;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.price-button {
+    margin-top: 32px;
+}
+
+.gallery-notice {
+    text-align: center;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--pink-soft);
+    margin-top: 12px;
+    opacity: 0.9;
+}
+
+
+/* =========================
+   ОБУЧЕНИЕ
+========================= */
+
+.education {
+    padding: 70px 20px;
+}
+
+.education-header {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.education-title {
+    font-size: 48px;
+    line-height: .9;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    color: var(--pink-dust);
+}
+
+.education-script {
+    font-family: "Caveat", cursive;
+    font-size: 44px;
+    font-weight: 600;
+    margin-left: 90px;
+    margin-top: 2px;
+    color: var(--gray-card);
+}
+
+.education-photo {
+    height: 380px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(131, 131, 131, 0.2);
+    cursor: pointer;
+}
+
+.education-photo img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: var(--gray-card);
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(131, 131, 131, 0.25);
+}
+
+.stat-number {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.stat-text {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--pink-soft);
+    margin-top: 5px;
+}
+
+.education-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+}
+
+.education-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.education-list li {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.education-list li::before {
+    content: "✦";
+    color: var(--pink-dust);
+    margin-right: 12px;
+}
+
+
+/* =========================================
+   СЕРТИФИКАТ В МОДАЛЬНОМ ОКНЕ
+========================================= */
+
+.certificate-container {
+    margin-top: 25px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.certificate-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.certificate-card {
+    width: 220px;
+    height: 391px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid var(--pink-dust);
+    box-shadow: 0 12px 30px rgba(131, 131, 131, 0.25);
+    transition: transform .3s ease;
+    cursor: pointer;
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.certificate-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(43, 35, 38, 0.8);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+}
+
+
+/* =========================================
+   ОТЗЫВЫ: ДИНАМИЧЕСКИЕ ТОЧНЫЕ РАЗМЕРЫ И ДВИЖЕНИЕ
+========================================= */
+
+.reviews-section {
+    padding: 50px 15px 45px;
+    background: var(--white);
+    border-radius: 35px;
+    margin: 0 10px 40px;
+    position: relative;
+}
+
+.reviews-header {
+    margin-bottom: 10px;
+}
+
+.reviews-title {
+    font-size: 46px;
+    line-height: .9;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    color: var(--pink-dust);
+}
+
+.reviews-script {
+    font-family: "Caveat", cursive;
+    font-size: 42px;
+    font-weight: 600;
+    margin-left: 70px;
+    margin-top: -5px;
+    color: var(--gray-card);
+}
+
+.reviews-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.reviews-scroll-container {
+    max-height: 680px;
+    overflow-y: auto;
+    padding: 15px 10px 25px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink-dust) transparent;
+}
+
+.reviews-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.reviews-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--pink-dust);
+    border-radius: 10px;
+}
+
+/* Вертикальный список с асимметрией */
+.reviews-vertical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Общий стиль рамок карточек */
+.review-frame {
+    position: relative;
+    border-radius: 18px;
+    background: #FFF8F8;
+    padding: 6px;
+    border: 2px solid rgba(232, 139, 139, 0.6);
+    box-shadow: 0 8px 20px rgba(217, 173, 173, 0.3),
+                0 0 15px rgba(252, 223, 223, 0.7);
+    cursor: pointer;
+    transition: transform .35s ease, box-shadow .35s ease, z-index .2s;
+}
+
+.review-frame img {
+    border-radius: 14px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.review-frame::after {
+    content: "✦";
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 15px;
+    color: var(--pink-bright);
+    text-shadow: 0 0 6px var(--pink-bright);
+    z-index: 5;
+}
+
+.review-frame:hover {
+    z-index: 30 !important;
+    animation-play-state: paused;
+    transform: scale(1.04) rotate(0deg) !important;
+    box-shadow: 0 14px 30px rgba(217, 173, 173, 0.6),
+                0 0 25px rgba(232, 139, 139, 0.8);
+}
+
+/* АНИМАЦИИ ПЛАВАНИЯ («КАК ШАРЫ») */
+@keyframes floatA {
+    0% { transform: translateY(0px) rotate(-1.5deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(-1.5deg); }
+}
+
+@keyframes floatB {
+    0% { transform: translateY(0px) rotate(2deg); }
+    50% { transform: translateY(14px) rotate(-1deg); }
+    100% { transform: translateY(0px) rotate(2deg); }
+}
+
+@keyframes floatC {
+    0% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-16px) rotate(1.5deg); }
+    100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+/* ИНДИВИДУАЛЬНЫЕ ПРОПОРЦИИ И СДВИГИ С ЛИЧНОЙ АНИМАЦИЕЙ */
+.rf-1  { aspect-ratio: 1125 / 396; width: 92%; align-self: flex-start; animation: floatA 4.8s ease-in-out infinite; }
+.rf-2  { aspect-ratio: 1205 / 188; width: 96%; align-self: flex-end;   animation: floatB 5.2s ease-in-out infinite; }
+.rf-3  { aspect-ratio: 1206 / 212; width: 90%; align-self: center;     animation: floatC 4.5s ease-in-out infinite; }
+.rf-4  { aspect-ratio: 1206 / 359; width: 94%; align-self: flex-start; animation: floatB 5.6s ease-in-out infinite; }
+.rf-5  { aspect-ratio: 1206 / 793; width: 88%; align-self: flex-end;   animation: floatA 5.0s ease-in-out infinite; }
+.rf-6  { aspect-ratio: 1206 / 542; width: 92%; align-self: flex-start; animation: floatC 4.7s ease-in-out infinite; }
+.rf-7  { aspect-ratio: 1072 / 668; width: 88%; align-self: flex-end;   animation: floatB 5.3s ease-in-out infinite; }
+.rf-8  { aspect-ratio: 1205 / 765; width: 94%; align-self: center;     animation: floatA 4.9s ease-in-out infinite; }
+.rf-9  { aspect-ratio: 1206 / 507; width: 90%; align-self: flex-start; animation: floatC 5.1s ease-in-out infinite; }
+.rf-10 { aspect-ratio: 1206 / 530; width: 92%; align-self: flex-end;   animation: floatB 4.6s ease-in-out infinite; }
+
+
+/* =========================
+   КОНТАКТЫ И ЛОКАЦИЯ
+========================= */
+
+.contacts {
+    background: var(--text-dark);
+    color: var(--white);
+    padding: 65px 20px;
+}
+
+.contacts-title {
+    font-size: 48px;
+    line-height: .9;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--pink-dust);
+}
+
+.contacts-script {
+    font-family: "Caveat", cursive;
+    font-size: 42px;
+    margin-left: 85px;
+    color: var(--pink-soft);
+    margin-bottom: 35px;
+}
+
+.location-card {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(252, 223, 223, 0.25);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 25px;
+    align-items: center;
+    position: relative;
+}
+
+.location-info {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.location-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: rgba(232, 139, 139, 0.15);
+    border: 1px solid rgba(232, 139, 139, 0.3);
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.location-icon-svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--pink-bright);
+}
+
+.location-text {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.location-title-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--pink-dust);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.location-address {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.location-sub {
+    color: var(--pink-soft);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.location-photo {
+    width: 100%;
+    height: 110px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(217, 173, 173, 0.3);
+    cursor: pointer;
+}
+
+.location-photo img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border: 1px solid rgba(252, 223, 223, 0.25);
+    border-radius: 35px;
+    margin-bottom: 12px;
+    transition: .3s ease;
+}
+
+.contact:hover {
+    border-color: var(--pink-dust);
+    background: rgba(217, 173, 173, 0.15);
+    transform: translateX(5px);
+}
+
+.contact-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact-value {
+    font-size: 12px;
+    color: var(--pink-dust);
+    margin-top: 3px;
+}
+
+.contact-arrow {
+    color: var(--pink-dust);
+    font-size: 20px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #A3969A;
+    line-height: 1.6;
+    margin-top: 45px;
+}
+
+
+/* =========================
+   МОДАЛЬНЫЕ ОКНА
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 35, 38, 0.95);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    width: min(100%, 480px);
+    transform: translateY(30px) scale(.96);
+    transition: .4s ease;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-image {
+    height: min(75vh, 650px);
+    border-radius: 20px;
+    object-fit: contain;
+}
+
+.modal-title {
+    color: var(--white);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.4);
+    background: transparent;
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.gallery-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.gallery-buttons button {
+    flex: 1;
+    height: 45px;
+    border-radius: 30px;
+    border: 1px solid var(--pink-dust);
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.gallery-buttons button:hover {
+    background: var(--pink-dust);
+}
+
+.counter {
+    color: var(--pink-soft);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ РАСШИРЕННОГО ОКНА ОБУЧЕНИЯ
+========================= */
+
+.edu-modal-card {
+    background: #FFF8F8;
+    padding: 35px 25px;
+    border-radius: 25px;
+    color: var(--text-dark);
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.edu-modal-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.edu-modal-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 22px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--pink-dust);
+    padding-left: 10px;
+}
+
+.edu-modal-card .content-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+.edu-modal-card .content-text p {
+    margin-bottom: 12px;
+}
+
+.edu-modal-card ul {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.edu-modal-card ul li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.edu-modal-card ul li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--pink-dust);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.bonus-box {
+    background: linear-gradient(135deg, #FFF0F0 0%, #FCE4E4 100%);
+    border: 2px solid var(--pink-dust);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 22px 0;
+    box-shadow: 0 8px 25px rgba(217, 173, 173, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.bonus-box::before {
+    content: "★ GIFT";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--pink-dust);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 12px 4px 8px;
+    border-bottom-left-radius: 12px;
+    letter-spacing: 1px;
+}
+
+.bonus-box h3 {
+    color: #9C5252;
+    border-left: none;
+    padding-left: 0;
+    margin-top: 0;
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bonus-box p {
+    margin-bottom: 0 !important;
+    font-size: 13.5px;
+    color: #4A3B3E;
+}
+
+.price-tag {
+    background: var(--text-dark);
+    color: var(--white);
+    padding: 15px 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.price-tag-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--pink-dust);
+}
+
+.price-tag-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.edu-modal-card .close-card-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-muted);
+    cursor: pointer;
+    z-index: 5;
+}
+
+
+/* =========================
+   АНИМАЦИИ ПОЯВЛЕНИЯ
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   АДАПТИВ
+========================= */
+
+@media(max-width:480px) {
+
+    .hero-name { font-size: 51px; }
+    .hero-surname { font-size: 38px; right: 0px; bottom: -32px; }
+    .hero-main-photo { height: 390px; }
+
+    .price-heading-main,
+    .education-title,
+    .reviews-title,
+    .contacts-title { font-size: 42px; }
+
+    .circle-gallery {
+        transform: scale(.88);
+        transform-origin: center;
+        margin-left: -20px;
+        margin-right: -20px;
+        height: 520px;
+    }
+
+    .location-card { grid-template-columns: 1fr; }
+    .location-photo { height: 140px; }
+
+    .review-frame {
+        width: 100% !important;
+        align-self: center !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+<!-- ОБОРАЧИВАЕМ ВЕРХНЮЮ ЧАСТЬ В БЛОК С УЗОРНЫМ ФОНОМ -->
+<div class="top-pattern-bg">
+
+<!-- =====================================
+     ЗНАКОМСТВО
+===================================== -->
+
+<section class="hero">
+
+    <span class="site-star" style="top: 25px; right: 25px; font-size: 18px;">✦</span>
+    <span class="site-star" style="top: 110px; left: 15px; font-size: 14px; animation-delay: 1s;">★</span>
+
+    <div class="top-line"></div>
+
+    <div class="hero-header">
+        <div>Брови</div>
+        <div class="hero-city">Грозный</div>
+    </div>
+
+    <div class="hero-name-container">
+        <h1 class="hero-name">KHEDA</h1>
+        <div class="hero-surname">Zuzieva</div>
+    </div>
+
+    <div class="hero-profession">
+        Бровист · Ламимейкер
+    </div>
+
+    <div class="hero-main-photo">
+        <img src="https://i.postimg.cc/sxZV2rdk/1.jpg" alt="Фото" referrerpolicy="no-referrer" style="image-rendering: -webkit-optimize-contrast; object-fit: cover;">
+    </div>
+
+    <div class="small-photos">
+        <img src="https://i.postimg.cc/JhmccrpS/IMG-0545.jpg" alt="Фото" referrerpolicy="no-referrer" style="image-rendering: -webkit-optimize-contrast; object-fit: cover;">
+        <img src="https://i.postimg.cc/qMy185kB/IMG-0546.jpg" alt="Фото" referrerpolicy="no-referrer" style="image-rendering: -webkit-optimize-contrast; object-fit: cover;">
+    </div>
+
+    <div class="intro">
+        <p class="intro-text reveal">
+            <strong>Бровист-ламимейкер из Грозного.</strong>
+            <br><br>
+            Помогаю подчеркнуть вашу естественную красоту, сделать взгляд более выразительным и сохранить вашу индивидуальность.
+        </p>
+
+        <div class="intro-script reveal">
+            Для меня брови — искусство.
+        </div>
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     МОИ РАБОТЫ
+===================================== -->
+
+<section class="works">
+
+    <span class="site-star" style="top: 15px; right: 40px; font-size: 20px;">✦</span>
+
+    <div class="section-label">portfolio</div>
+
+    <h2 class="works-title">
+        Мои <span class="script">работы</span>
+    </h2>
+
+    <div class="circle-gallery reveal">
+        <div class="circle floating" onclick="openSingleImage('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=900&q=85', 'Работа 1')">
+            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=500&q=85" alt="Работа 1">
+        </div>
+        <div class="circle floating-alt" onclick="openSingleImage('https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?auto=format&fit=crop&w=900&q=85', 'Работа 2')">
+            <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?auto=format&fit=crop&w=500&q=85" alt="Работа 2">
+        </div>
+        <div class="circle floating-alt" onclick="openSingleImage('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85', 'Работа 3')">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=85" alt="Работа 3">
+        </div>
+        <div class="circle floating" onclick="openSingleImage('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85', 'Работа 4')">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=85" alt="Работа 4">
+        </div>
+    </div>
+
+</section>
+
+</div> <!-- /КОНЕЦ БЛОКА С УЗОРНЫМ ФОНОМ -->
+
+
+
+<!-- =====================================
+     ПРАЙС И УСЛУГИ
+===================================== -->
+
+<section class="price" id="price">
+
+    <span class="site-star" style="top: 25px; right: 25px; font-size: 16px;">★</span>
+    <span class="site-star" style="bottom: 80px; left: 15px; font-size: 15px; animation-delay: 1.5s;">✦</span>
+
+    <div class="price-heading">
+        <div class="price-heading-main">УСЛУГИ</div>
+        <div class="price-heading-script">price list</div>
+    </div>
+
+    <!-- 01 -->
+    <div class="service has-gallery" onclick="openServiceGallery('Окрашивание бровей', 'coloring')">
+        <div class="service-number">(01)</div>
+        <div class="service-name">Окрашивание<br>бровей</div>
+        <div class="service-price">400₽</div>
+        <div class="service-hint">посмотреть работы →</div>
+    </div>
+
+    <!-- 02 -->
+    <div class="service">
+        <div class="service-number">(02)</div>
+        <div class="service-name">Коррекция<br>бровей</div>
+        <div class="service-price">400₽</div>
+    </div>
+
+    <!-- 03 -->
+    <div class="service has-gallery" onclick="openServiceGallery('Мусульманская коррекция бровей', 'muslim')">
+        <div class="service-number">(03)</div>
+        <div class="service-name">Мусульманская<br>коррекция бровей</div>
+        <div class="service-price">500₽</div>
+        <div class="service-hint">посмотреть работы →</div>
+    </div>
+
+    <!-- 04 -->
+    <div class="service has-gallery" onclick="openServiceGallery('Ламинирование бровей', 'lami_eyebrows')">
+        <div class="service-number">(04)</div>
+        <div class="service-name">Ламинирование<br>бровей</div>
+        <div class="service-price">1500₽</div>
+        <div class="service-hint">посмотреть работы →</div>
+    </div>
+
+    <!-- 05 -->
+    <div class="service has-gallery" onclick="openServiceGallery('Ламинирование бровей (коррекция + покраска)', 'lami_3in1')">
+        <div class="service-number">(05)</div>
+        <div class="service-name">Ламинирование бровей<br>(коррекция + покраска)</div>
+        <div class="service-price">2000₽</div>
+        <div class="service-hint">посмотреть работы →</div>
+    </div>
+
+    <!-- 06 -->
+    <div class="service has-gallery" onclick="openServiceGallery('Ламинирование ресниц', 'lami_eyelashes')">
+        <div class="service-number">(06)</div>
+        <div class="service-name">Ламинирование<br>ресниц</div>
+        <div class="service-price">1500₽</div>
+        <div class="service-hint">посмотреть работы →</div>
+    </div>
+
+    <!-- 07 -->
+    <div class="service">
+        <div class="service-number">(07)</div>
+        <div class="service-name">Осветление бровей<br>на несколько тонов</div>
+        <div class="service-price">500₽</div>
+    </div>
+
+    <!-- 08 -->
+    <div class="service">
+        <div class="service-number">(08)</div>
+        <div class="service-name">Архитектура<br>бровей</div>
+        <div class="service-price">400₽</div>
+    </div>
+
+    <!-- 09 -->
+    <div class="service">
+        <div class="service-number">(09)</div>
+        <div class="service-name">Воск на все<br>лицо</div>
+        <div class="service-price">600₽</div>
+    </div>
+
+    <!-- 10 -->
+    <div class="service">
+        <div class="service-number">(10)</div>
+        <div class="service-name">Бакенбарды</div>
+        <div class="service-price">300₽</div>
+    </div>
+
+    <!-- 11 -->
+    <div class="service">
+        <div class="service-number">(11)</div>
+        <div class="service-name">Усики</div>
+        <div class="service-price">200₽</div>
+    </div>
+
+    <a href="#contacts" class="pink-button price-button">ЗАПИСАТЬСЯ</a>
+
+</section>
+
+
+
+<!-- =====================================
+     ОБУЧЕНИЕ
+===================================== -->
+
+<section class="education" id="education">
+
+    <span class="site-star" style="top: 30px; right: 30px; font-size: 18px;">✦</span>
+
+    <div class="education-header">
+        <div class="education-title">ОБУЧЕНИЕ</div>
+        <div class="education-script">brow artist course</div>
+    </div>
+
+    <div class="education-photo" onclick="openSingleImage('https://i.postimg.cc/Qdht3D3T/fd96021d-eb6d-451a-8e19-116967290c84.jpg', 'Обучение')">
+        <img src="https://i.postimg.cc/Qdht3D3T/fd96021d-eb6d-451a-8e19-116967290c84.jpg" alt="Обучение бровистов" referrerpolicy="no-referrer" style="image-rendering: -webkit-optimize-contrast; object-fit: cover;">
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">30+</div>
+            <div class="stat-text">учениц прошли<br>моё обучение</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-text">практика<br>на обучении</div>
+        </div>
+    </div>
+
+    <p class="education-description">
+        Индивидуальное обучение для тех, кто хочет освоить профессию brow-мастера и научиться уверенно выполнять процедуры самостоятельно.
+    </p>
+
+    <ul class="education-list">
+        <li>Построение идеальной формы бровей</li>
+        <li>Коррекция и архитектура</li>
+        <li>Работа с красителями</li>
+        <li>Ламинирование бровей</li>
+        <li>Ламинирование ресниц</li>
+        <li>Работа с разными типами бровей</li>
+        <li>Практика на моделях</li>
+    </ul>
+
+    <button class="pink-button" onclick="openEduModal()">
+        УЗНАТЬ ОБ ОБУЧЕНИИ
+    </button>
+
+</section>
+
+
+
+<!-- =====================================
+     10 ОТЗЫВОВ С ТОЧНЫМИ РАЗМЕРАМИ И ПЛАВАЮЩИМ ДИЗАЙНОМ
+===================================== -->
+
+<section class="reviews-section" id="reviews">
+
+    <span class="site-star" style="top: 20px; right: 30px; font-size: 18px;">✦</span>
+
+    <div class="reviews-header">
+        <div class="reviews-title">ОТЗЫВЫ</div>
+        <div class="reviews-script">reviews</div>
+    </div>
+
+    <div class="reviews-subtitle">Нажмите на отзыв, чтобы открыть поближе →</div>
+
+    <div class="reviews-scroll-container">
+        <div class="reviews-vertical-list">
+
+            <!-- 1125*396 -->
+            <div class="review-frame rf-1" onclick="openSingleImage('https://i.postimg.cc/xqrXHNhJ/262ceaaa-113a-449b-81e8-db4d7de67cb4.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/xqrXHNhJ/262ceaaa-113a-449b-81e8-db4d7de67cb4.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1205*188 -->
+            <div class="review-frame rf-2" onclick="openSingleImage('https://i.postimg.cc/7hJCfnsT/376d0435-1a71-4258-8b31-da46019cf902.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/7hJCfnsT/376d0435-1a71-4258-8b31-da46019cf902.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1206*212 -->
+            <div class="review-frame rf-3" onclick="openSingleImage('https://i.postimg.cc/MHfcvmPb/81affc22-dfbe-4fe5-83a8-e3ab43b27fcd.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/MHfcvmPb/81affc22-dfbe-4fe5-83a8-e3ab43b27fcd.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1206*359 -->
+            <div class="review-frame rf-4" onclick="openSingleImage('https://i.postimg.cc/2yLqV7cz/9d548c58-f9ad-4f04-9ed7-a1c2707e3637.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/2yLqV7cz/9d548c58-f9ad-4f04-9ed7-a1c2707e3637.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1206*793 -->
+            <div class="review-frame rf-5" onclick="openSingleImage('https://i.postimg.cc/4yHKmQL6/aacd6318-26b0-431a-823d-fee6ac7350c6.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/4yHKmQL6/aacd6318-26b0-431a-823d-fee6ac7350c6.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1206*542 -->
+            <div class="review-frame rf-6" onclick="openSingleImage('https://i.postimg.cc/Th8Km5Fy/ac822255-5efd-4128-ad6b-7a6ac51cf9dd.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/Th8Km5Fy/ac822255-5efd-4128-ad6b-7a6ac51cf9dd.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1072*668 -->
+            <div class="review-frame rf-7" onclick="openSingleImage('https://i.postimg.cc/XqXVJNvc/b7d440ab-2173-4808-b66f-8f2f3817a5fa.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/XqXVJNvc/b7d440ab-2173-4808-b66f-8f2f3817a5fa.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1205*765 -->
+            <div class="review-frame rf-8" onclick="openSingleImage('https://i.postimg.cc/J0HyG56L/bf43b219-7acd-4920-9267-4387540f7042.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/J0HyG56L/bf43b219-7acd-4920-9267-4387540f7042.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1206*507 -->
+            <div class="review-frame rf-9" onclick="openSingleImage('https://i.postimg.cc/j2nWL4g4/d01237d4-56c2-4024-948d-a799be4ce6e3.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/j2nWL4g4/d01237d4-56c2-4024-948d-a799be4ce6e3.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- 1206*530 -->
+            <div class="review-frame rf-10" onclick="openSingleImage('https://i.postimg.cc/gjLwnHSX/df5fdef6-f9b2-40c3-be49-454b17fa8d5a.jpg', 'Отзыв клиентки')">
+                <img src="https://i.postimg.cc/gjLwnHSX/df5fdef6-f9b2-40c3-be49-454b17fa8d5a.jpg" alt="Отзыв" referrerpolicy="no-referrer">
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     КОНТАКТЫ
+===================================== -->
+
+<section class="contacts" id="contacts">
+
+    <span class="site-star" style="top: 25px; right: 25px; font-size: 16px;">★</span>
+
+    <div class="contacts-title">КОНТАКТЫ</div>
+    <div class="contacts-script">contacts</div>
+
+    <div class="location-card">
+        <span class="site-star" style="top: -8px; right: 15px; font-size: 14px;">✦</span>
+        <div class="location-info">
+            <div class="location-icon-wrapper">
+                <svg class="location-icon-svg" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+            </div>
+            <div class="location-text">
+                <div class="location-title-label">Локация</div>
+                <div class="location-address">Висаитовский район,<br>ул. Вахи-Алиева 264А</div>
+                <div class="location-sub">ТЦ «Нефтяник», 2 этаж, салон «Мия»</div>
+            </div>
+        </div>
+        <div class="location-photo" onclick="openSingleImage('https://i.postimg.cc/kG6n5ttD/9a82b42f-ccf1-4473-8310-b58547a84c17.jpg', 'Локация: ТЦ Нефтяник')">
+            <img src="https://i.postimg.cc/kG6n5ttD/9a82b42f-ccf1-4473-8310-b58547a84c17.jpg" alt="ТЦ Нефтяник" referrerpolicy="no-referrer" style="image-rendering: -webkit-optimize-contrast; object-fit: cover;">
+        </div>
+    </div>
+
+    <a href="https://t.me/khedizv" target="_blank" class="contact">
+        <div>
+            <div class="contact-name">Telegram</div>
+            <div class="contact-value">@khedizv</div>
+        </div>
+        <div class="contact-arrow">→</div>
+    </a>
+
+    <a href="https://wa.me/79959940666" target="_blank" class="contact">
+        <div>
+            <div class="contact-name">WhatsApp</div>
+            <div class="contact-value">+7 (995) 994-06-66</div>
+        </div>
+        <div class="contact-arrow">→</div>
+    </a>
+
+    <div class="footer">
+        © 2026 KHEDA ZUZIEVA <br> Грозный · Brow Artist · Lashmaker
+    </div>
+
+</section>
+
+</div>
+
+
+
+<!-- =====================================
+     МОДАЛЬНОЕ ОКНО ГАЛЕРЕИ
+===================================== -->
+
+<div class="modal" id="galleryModal">
+
+    <button class="close" onclick="closeGallery()">×</button>
+
+    <div class="modal-content">
+        <img class="modal-image" id="modalImage" src="" alt="">
+        <div class="modal-title" id="modalTitle"></div>
+
+        <div class="gallery-buttons" id="galleryButtons">
+            <button onclick="previousPhoto()">← назад</button>
+            <button onclick="nextPhoto()">далее →</button>
+        </div>
+
+        <div class="counter" id="counter"></div>
+        <div class="gallery-notice" id="galleryNotice" style="display: none;">*Скоро тут будет еще больше работ 🤍*</div>
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     МОДАЛЬНОЕ ОКНО ОБ ОБУЧЕНИИ
+===================================== -->
+
+<div class="modal" id="eduModal">
+
+    <div class="modal-content">
+        <div class="edu-modal-card">
+            <button class="close-card-btn" onclick="closeEduModal()">✕</button>
+            
+            <h2>Обучение brow-мастера</h2>
+
+            <div class="content-text">
+                <p>Индивидуальное обучение для тех, кто хочет освоить профессию brow-мастера и научиться уверенно выполнять процедуры самостоятельно.</p>
+
+                <h3>В ходе обучения вы научитесь:</h3>
+                <ul>
+                    <li>правильно выстраивать форму бровей с учётом особенностей лица;</li>
+                    <li>выполнять профессиональную коррекцию бровей;</li>
+                    <li>правильно подбирать оттенок;</li>
+                    <li>выполнять качественное и равномерное окрашивание;</li>
+                    <li>работать с разными типами бровей и волосков;</li>
+                    <li>соблюдать правильную последовательность выполнения процедуры;</li>
+                    <li>создавать аккуратный, чистый и гармоничный результат;</li>
+                    <li>уверенно работать с клиентами.</li>
+                </ul>
+
+                <h3>Формат обучения</h3>
+                <p>Обучение состоит из <strong>пяти полноценных практических занятий</strong>, продолжительность каждого занятия — <strong>три часа</strong>.</p>
+                <p>Все необходимые материалы для обучения предоставляются.<br>
+                Модели для практических занятий также предоставляются, поэтому вы сможете сразу отрабатывать полученные знания на практике.</p>
+                <p>График занятий составляется <strong>индивидуально под каждого ученика</strong> и подбирается с учётом вашего удобного времени.</p>
+
+                <h3>Сертификация</h3>
+                <p>По окончании курса вы получаете <strong>официальный именной сертификат</strong>, подтверждающий вашу квалификацию мастера-бровиста.</p>
+
+                <div class="certificate-container">
+                    <div class="certificate-label">Сертификат по окончании курса</div>
+                    <div class="certificate-card" onclick="openSingleImage('https://i.postimg.cc/J04p3bQ7/15727d84-f763-4337-ae92-129352bf1174.jpg', 'Сертификат прохождения обучения')">
+                        <img src="https://i.postimg.cc/J04p3bQ7/15727d84-f763-4337-ae92-129352bf1174.jpg" alt="Сертификат прохождения обучения" referrerpolicy="no-referrer" style="image-rendering: -webkit-optimize-contrast; object-fit: cover;">
+                        <div class="certificate-badge">Именной сертификат</div>
+                    </div>
+                </div>
+
+                <div class="bonus-box">
+                    <h3>🎁 Бонус к обучению</h3>
+                    <p style="margin-top: 8px;">В качестве приятного бонуса к основному обучению вы дополнительно освоите <strong>ламинирование ресниц</strong>.</p>
+                    <p style="margin-top: 6px;">Я покажу основные этапы процедуры, правильную последовательность работы и помогу отработать технику на практике.</p>
+                </div>
+
+                <div class="price-tag">
+                    <div class="price-tag-value">20 000 ₽</div>
+                    <div class="price-tag-desc">В стоимость входят 5 практических занятий, все материалы, модели, сертификат и бонусное обучение ламинированию ресниц.</div>
+                </div>
+            </div>
+
+            <a href="#contacts" onclick="closeEduModal()" class="pink-button" style="margin-top: 25px;">
+                ЗАПИСАТЬСЯ НА ОБУЧЕНИЕ
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =====================================
+   ГАЛЕРЕИ УСЛУГ И ПРОСМОТР
+===================================== */
+
+const serviceGalleries = {
+    coloring: [
+        "https://i.postimg.cc/3RxKkMym/IMG-0545.jpg",
+        "https://i.postimg.cc/pT37225c/IMG-0546.jpg",
+        "https://i.postimg.cc/7PMT9QyM/IMG-0547.jpg",
+        "https://i.postimg.cc/26Z8PZ3n/IMG-0548.jpg",
+        "https://i.postimg.cc/9M3S2W9H/IMG-0549.jpg",
+        "https://i.postimg.cc/qM2xQ2c5/IMG-0550.jpg",
+        "https://i.postimg.cc/85SgQY9P/IMG-0551.jpg"
+    ],
+    muslim: [
+        "https://i.postimg.cc/P5Lg0g97/IMG-0552.jpg"
+    ],
+    lami_eyebrows: [
+        "https://i.postimg.cc/509J6s4c/IMG-0553.jpg",
+        "https://i.postimg.cc/Xv3wM31V/IMG-0554.jpg",
+        "https://i.postimg.cc/8z9L2XN0/IMG-0555.jpg",
+        "https://i.postimg.cc/44N9pQxM/IMG-0556.jpg"
+    ],
+    lami_3in1: [
+        "https://i.postimg.cc/d02DrmjW/IMG-0557.jpg",
+        "https://i.postimg.cc/vB2QzYn6/IMG-0558.jpg",
+        "https://i.postimg.cc/4N8p3qR2/IMG-0559.jpg",
+        "https://i.postimg.cc/zX8k9m01/IMG-0560.jpg",
+        "https://i.postimg.cc/mD8zQy1L/IMG-0561.jpg",
+        "https://i.postimg.cc/G3x7xYn9/IMG-0562.jpg",
+        "https://i.postimg.cc/7L4kX0s3/IMG-0563.jpg"
+    ],
+    lami_eyelashes: [
+        "https://i.postimg.cc/xT8BzpJd/IMG-0564.jpg",
+        "https://i.postimg.cc/fThV5J6q/IMG-0565.jpg",
+        "https://i.postimg.cc/C1J23jL4/IMG-0566.jpg",
+        "https://i.postimg.cc/28VqCqGf/IMG-0567.jpg",
+        "https://i.postimg.cc/B6gT1D3v/IMG-0568.jpg",
+        "https://i.postimg.cc/hG126m5t/IMG-0569.jpg",
+        "https://i.postimg.cc/43s46yR4/IMG-0570.jpg",
+        "https://i.postimg.cc/Y9D92GmL/IMG-0571.jpg",
+        "https://i.postimg.cc/4N3K3m0k/IMG-0572.jpg"
+    ]
+};
+
+let activePhotosList = [];
+let currentPhoto = 0;
+
+function openServiceGallery(title, serviceKey) {
+    activePhotosList = serviceGalleries[serviceKey] || [];
+    if (activePhotosList.length === 0) return;
+    
+    currentPhoto = 0;
+    document.getElementById("modalTitle").textContent = title;
+    
+    if (activePhotosList.length > 1) {
+        document.getElementById("galleryButtons").style.display = "flex";
+    } else {
+        document.getElementById("galleryButtons").style.display = "none";
+    }
+    
+    document.getElementById("galleryNotice").style.display = "block";
+    updateGallery();
+    document.getElementById("galleryModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function openSingleImage(src, title) {
+    document.getElementById("modalImage").src = src;
+    document.getElementById("modalTitle").textContent = title || '';
+    document.getElementById("galleryButtons").style.display = "none";
+    document.getElementById("counter").textContent = "";
+    document.getElementById("galleryNotice").style.display = "none";
+    document.getElementById("galleryModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeGallery() {
+    document.getElementById("galleryModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function updateGallery() {
+    document.getElementById("modalImage").src = activePhotosList[currentPhoto];
+    document.getElementById("counter").textContent = `${currentPhoto + 1} / ${activePhotosList.length}`;
+}
+
+function nextPhoto() {
+    if (activePhotosList.length <= 1) return;
+    currentPhoto++;
+    if (currentPhoto >= activePhotosList.length) currentPhoto = 0;
+    updateGallery();
+}
+
+function previousPhoto() {
+    if (activePhotosList.length <= 1) return;
+    currentPhoto--;
+    if (currentPhoto < 0) currentPhoto = activePhotosList.length - 1;
+    updateGallery();
+}
+
+function openEduModal() {
+    document.getElementById("eduModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeEduModal() {
+    document.getElementById("eduModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeGallery();
+        closeEduModal();
+    }
+    if (e.key === "ArrowRight") nextPhoto();
+    if (e.key === "ArrowLeft") previousPhoto();
+});
+
+document.getElementById("galleryModal").addEventListener("click", function(e) {
+    if (e.target === this) closeGallery();
+});
+
+document.getElementById("eduModal").addEventListener("click", function(e) {
+    if (e.target === this) closeEduModal();
+});
+
+const observer = new IntersectionObserver(
+    function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    },
+    { threshold: .15 }
+);
+
+document.querySelectorAll(".reveal").forEach(function(element) {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
